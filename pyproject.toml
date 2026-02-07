@@ -1,19 +1,20 @@
 [project]
-name = "mcp-example"
+name = "iflow-mcp_mlzoo-mcp-example"
 version = "0.0.1"
 description = "MCP示例"
 readme = "README.md"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.11,<3.13"
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-    "fastapi[standard]>=0.115.12",
-    "fastapi-mcp>=0.1.7",
-    "uvicorn>=0.27.0",
-    "ttt-video @ git+https://github.com/test-time-training/ttt-video-dit.git"
+    "mcp>=1.0.0"
 ]
+
+[project.scripts]
+mcp-example = "main:mcp.run"
 
 [dependency-groups]
 dev = [
@@ -24,14 +25,17 @@ dev = [
     "mypy>=0.991",
     "pytest-cov>=4.0.0",
     "ruff>=0.9.2",
-    "fastapi-mcp>=0.2.0",
 ]
 
 [build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+py-modules = ["main"]
+
 [tool.setuptools.packages.find]
+include = ["services*"]
 
 [tool.mypy]
 check_untyped_defs = true
